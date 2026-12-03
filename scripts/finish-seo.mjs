@@ -77,7 +77,8 @@ function routeCanonical(pathname) {
   if (!origin) {
     return ''
   }
-  return pathname === '/' ? `${origin}/` : `${origin}${pathname}`
+  // Trailing slash: GitHub Pages serves each route from <route>/index.html and 301s the bare path.
+  return pathname === '/' ? `${origin}/` : `${origin}${pathname}/`
 }
 
 function esc(text) {
@@ -203,7 +204,7 @@ if (origin) {
 `
   const urls = paths
     .map((path) => {
-      const loc = path === '/' ? `${origin}/` : `${origin}${path}`
+      const loc = path === '/' ? `${origin}/` : `${origin}${path}/`
       return `  <url><loc>${loc}</loc></url>`
     })
     .join('\n')

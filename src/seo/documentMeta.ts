@@ -46,7 +46,9 @@ export function applyDocumentMeta(pathname: string) {
 
   if (SITE_ORIGIN) {
     const href =
-      pathname === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${pathname.startsWith('/') ? pathname : `/${pathname}`}`
+      pathname === '/'
+        ? `${SITE_ORIGIN}/`
+        : `${SITE_ORIGIN}${pathname.startsWith('/') ? pathname : `/${pathname}`}`.replace(/\/?$/, '/')
 
     setMetaProperty('og:url', href)
 
