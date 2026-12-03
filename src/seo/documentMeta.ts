@@ -1,9 +1,13 @@
 import { SITE_ORIGIN } from '../config'
 import routeMeta from './routeMeta.json'
+import { GUIDES } from '../content/guides'
 
 type RouteMeta = { title: string; description: string }
 
-export const ROUTE_META = routeMeta as Record<string, RouteMeta>
+export const ROUTE_META: Record<string, RouteMeta> = {
+  ...(routeMeta as Record<string, RouteMeta>),
+  ...Object.fromEntries(GUIDES.map((g) => [`/guides/${g.slug}`, { title: g.metaTitle, description: g.description }])),
+}
 
 function setMetaProperty(property: string, content: string) {
   let el = document.querySelector(`meta[property="${property}"]`)

@@ -895,3 +895,53 @@ main:has(.home) {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* How-to guides (src/pages/Guide.tsx, Guides.tsx) reuse .legal-page typography. */
+.guide-page ol {
+  margin: 0 0 1rem;
+  padding-left: 1.35rem;
+}
+
+.guide-page ol li {
+  color: var(--text-secondary);
+  margin: 0 0 0.6rem;
+}
+
+.guide-page .home-store-cta {
+  justify-content: flex-start;
+  margin: 1rem 0 0.5rem;
+}
+
+.guide-crumb {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.guide-q {
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+  color: var(--text);
+}
+
+.guide-note {
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+}
+
+.guide-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.guide-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1.1rem;
+}
+
+.guide-list a {
+  font-weight: 600;
+}

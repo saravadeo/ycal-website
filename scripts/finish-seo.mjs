@@ -9,6 +9,10 @@ const distDir = join(rootDir, 'dist')
 const ROUTE_META = JSON.parse(
   readFileSync(join(rootDir, 'src/seo/routeMeta.json'), 'utf8'),
 )
+const GUIDES = JSON.parse(readFileSync(join(rootDir, 'src/content/guides.json'), 'utf8'))
+for (const g of GUIDES.guides) {
+  ROUTE_META[`/guides/${g.slug}`] = { title: g.metaTitle, description: g.description }
+}
 
 function parseEnvFile(path) {
   if (!existsSync(path)) {
@@ -59,7 +63,7 @@ function normalizeBase(raw) {
 const origin = loadViteEnvVar('VITE_SITE_ORIGIN').replace(/\/$/, '').trim()
 const base = normalizeBase(loadViteEnvVar('VITE_BASE'))
 
-const paths = ['/', '/privacy', '/terms']
+const paths = ['/', '/guides', ...GUIDES.guides.map((g) => `/guides/${g.slug}`), '/privacy', '/terms']
 
 function replaceMetaContent(html, attr, key, value) {
   const re = new RegExp(
@@ -74,6 +78,60 @@ function routeCanonical(pathname) {
     return ''
   }
   return pathname === '/' ? `${origin}/` : `${origin}${pathname}`
+}
+
+function esc(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+/** Escaped text with `[label](url)` links, as InlineText renders them in the app. */
+function inline(text) {
+  const siteBase = base === './' ? '/' : base
+  let out = ''
+  let last = 0
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+    out += esc(text.slice(last, m.index))
+    const [, label, url] = m
+    out += url.startsWith('/')
+      ? `<a href="${esc(siteBase + url.slice(1))}">${esc(label)}</a>`
+      : `<a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a>`
+    last = m.index + m[0].length
+  }
+  return out + esc(text.slice(last))
+}
+
+/**
+ * Guide text baked into #root, so crawlers that don't run JS still read the page. React replaces it
+ * on load with the same content (src/pages/Guide.tsx).
+ */
+function staticBody(pathname) {
+  const siteBase = base === './' ? '/' : base
+  if (pathname === '/guides') {
+    const items = GUIDES.guides
+      .map((g) => `<li><a href="${siteBase}guides/${g.slug}">${esc(g.title)}</a> ${esc(g.summary)}</li>`)
+      .join('')
+    return `<article><h1>Guides</h1><ul>${items}</ul></article>`
+  }
+  const g = GUIDES.guides.find((x) => `/guides/${x.slug}` === pathname)
+  if (!g) return ''
+  const list = (tag, items) => (items ? `<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</${tag}>` : '')
+  const sections = g.sections
+    .map(
+      (sec) =>
+        `<h2>${esc(sec.heading)}</h2>` +
+        (sec.paras ?? []).map((p) => `<p>${inline(p)}</p>`).join('') +
+        list('ol', sec.steps) +
+        list('ul', sec.bullets),
+    )
+    .join('')
+  const faq = (g.faq ?? []).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')
+  return (
+    `<article><h1>${esc(g.title)}</h1><p>Updated ${esc(GUIDES.updated)}</p>` +
+    g.intro.map((p) => `<p>${inline(p)}</p>`).join('') +
+    sections +
+    (faq ? `<h2>Questions</h2>${faq}` : '') +
+    '<p>YCal is an independent app. It is not made by, affiliated with or endorsed by Yahoo Inc.</p></article>'
+  )
 }
 
 /** Per-route HTML so GitHub Pages returns 200 (not 404.html) for deep links. */
@@ -102,6 +160,11 @@ function htmlForRoute(pathname, template) {
         `    <meta property="og:url" content="${canonical}" />\n  </head>`,
       )
     }
+  }
+
+  const body = staticBody(pathname)
+  if (body) {
+    html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
   }
 
   if (pathname !== '/' && base !== './') {

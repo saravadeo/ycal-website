@@ -38,6 +38,9 @@ export function Layout() {
           <NavLink className="nav-link" to="/" end>
             Home
           </NavLink>
+          <NavLink className="nav-link" to="/guides">
+            Guides
+          </NavLink>
           <NavLink className="nav-link" to="/privacy">
             Privacy
           </NavLink>
@@ -57,6 +60,7 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="footer-links">
+          <Link to="/guides">Guides</Link>
           <Link to="/privacy">Privacy policy</Link>
           <Link to="/terms">Terms of use</Link>
           <a href={playStoreUrl('footer')} target="_blank" rel="noopener noreferrer">

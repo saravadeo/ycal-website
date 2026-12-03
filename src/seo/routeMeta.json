@@ -10,5 +10,9 @@
   "/terms": {
     "title": "Terms of use — YCal",
     "description": "Terms of use for YCal, an independent calendar app for Android and iPhone. Trademark and App Store terms included."
+  },
+  "/guides": {
+    "title": "Guides: your Yahoo calendar on Android and iPhone — YCal",
+    "description": "How to sync a Yahoo calendar to Android, create an app password, add a home screen widget, and fix reminders and iPhone syncing. Free options included."
   }
 }

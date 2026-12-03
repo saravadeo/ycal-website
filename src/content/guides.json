@@ -1,0 +1,249 @@
+{
+  "updated": "2026-12-03",
+  "guides": [
+    {
+      "slug": "yahoo-calendar-on-android",
+      "title": "How to get your Yahoo calendar on an Android phone",
+      "metaTitle": "How to sync a Yahoo calendar to Android (2026 guide) — YCal",
+      "description": "Android's built-in calendar can't add a Yahoo calendar directly. Three ways that work: a Google Calendar link (read-only), a CalDAV sync app, or a dedicated calendar app.",
+      "summary": "Three ways that work, and what each one can and can't do.",
+      "intro": [
+        "If you open Google Calendar or Samsung Calendar and look for a Yahoo option, you won't find one that syncs your calendar. Android's built-in calendar apps don't connect to a Yahoo calendar on their own ([Yahoo's own help page](https://help.yahoo.com/kb/SLN5932.html) says the same).",
+        "Your Yahoo calendar does speak CalDAV, an open standard, so any app that supports CalDAV can reach it. Here are the three ways that work, starting with the free one."
+      ],
+      "sections": [
+        {
+          "heading": "Option 1: Show it in Google Calendar with a link (free, read-only)",
+          "paras": [
+            "This is the method [Samsung's support page](https://www.samsung.com/uk/support/mobile-devices/how-to-add-a-yahoo-calendar-to-the-calendar-app/) describes. You publish your Yahoo calendar as an iCal (ICS) link and subscribe to it from Google Calendar."
+          ],
+          "steps": [
+            "On a computer, open your Yahoo calendar in the browser.",
+            "Open the share options for the calendar you want and copy its ICS link (the one for importing into other calendar apps).",
+            "Open Google Calendar on the computer. Next to Other calendars, click + and choose From URL.",
+            "Paste the link and click Add calendar.",
+            "On your phone, make sure the Google account syncs calendars, and turn the new calendar on in Google Calendar or Samsung Calendar."
+          ],
+          "bullets": [
+            "It is read-only: you can't add or change events from your phone.",
+            "Google refreshes subscribed calendars on its own schedule, often many hours apart, so new events and changes show up late.",
+            "Anyone who has the link can see the calendar, so keep it private."
+          ]
+        },
+        {
+          "heading": "Option 2: A CalDAV sync app (two-way, puts events in your phone's calendar)",
+          "paras": [
+            "A CalDAV sync app such as DAVx⁵ adds your Yahoo calendar to Android's own calendar storage, so it shows up in Google Calendar, Samsung Calendar and other calendar apps, and edits go both ways. DAVx⁵ is paid on Google Play and free on F-Droid.",
+            "You add a CalDAV account with the server address https://caldav.calendar.yahoo.com, your full Yahoo email address and an app password (see [how to create one](/guides/yahoo-app-password)). Your normal Yahoo password won't work.",
+            "This suits people who want Yahoo events next to other calendars in one app. Reminders then come from whichever calendar app you use, so check its notification settings."
+          ]
+        },
+        {
+          "heading": "Option 3: A dedicated calendar app for your Yahoo account (YCal)",
+          "paras": [
+            "YCal is the app we make. It signs in to your Yahoo calendar over CalDAV with an app password and gives you a calendar built around it: two-way sync, agenda, week and month views, reminders you set in minutes before each event, and home screen widgets on Android.",
+            "It keeps its events in its own app rather than in Samsung Calendar or Google Calendar. YCal is paid: Yearly starts with a 3-day free trial, or there are Monthly and a one-time Lifetime option. Prices are shown in Google Play for your country."
+          ],
+          "cta": true
+        },
+        {
+          "heading": "Which one should you pick?",
+          "bullets": [
+            "Just want to see events, and don't mind delays: Option 1.",
+            "Want Yahoo events inside the calendar app you already use: Option 2.",
+            "Want a calendar app with reminders and widgets for your Yahoo account: Option 3."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Why doesn't Samsung Calendar have a Yahoo option?",
+          "a": "Samsung Calendar and Google Calendar only sync accounts that Android's account system supports for calendars, and a Yahoo calendar isn't one of them by default. A CalDAV sync app adds that missing piece."
+        },
+        {
+          "q": "Do I need my Yahoo password?",
+          "a": "No. CalDAV apps need an app password, a separate 16-letter password you create in your Yahoo account's security settings. You can revoke it there at any time."
+        }
+      ]
+    },
+    {
+      "slug": "yahoo-app-password",
+      "title": "How to create an app password for your Yahoo calendar",
+      "metaTitle": "Yahoo app password for calendar apps: how to create one (and fix sign-in) — YCal",
+      "description": "Calendar apps can't sign in to a Yahoo account with your normal password. How to create a Yahoo app password, and the mistakes that make sign-in fail.",
+      "summary": "Step by step, plus the four mistakes that make sign-in fail.",
+      "intro": [
+        "Calendar apps that connect to a Yahoo calendar (YCal, DAVx⁵, Thunderbird and others) can't use your normal Yahoo password. Yahoo rejects it. They need an app password: a separate password that only works for apps and that you can revoke at any time.",
+        "It takes about a minute. [Yahoo's help page](https://help.yahoo.com/kb/SLN15241.html) has the official steps."
+      ],
+      "sections": [
+        {
+          "heading": "Steps",
+          "steps": [
+            "Sign in to your Yahoo account in a browser and open Account Security.",
+            "Choose Generate app password (it may say Generate and manage app passwords).",
+            "Type a name you'll recognise, such as the name of the app, and choose Generate.",
+            "Copy the password. It is 16 letters, often shown in four groups of four.",
+            "In the calendar app, enter your full Yahoo email address and paste the app password."
+          ]
+        },
+        {
+          "heading": "Why sign-in still fails",
+          "bullets": [
+            "You typed your normal Yahoo password. This is by far the most common mistake. An app password is always 16 letters, with no numbers or symbols.",
+            "The email address isn't complete. Use the whole address, including @yahoo.com (or your country's Yahoo domain).",
+            "A letter was mistyped. Copy and paste the password instead of retyping it. Spaces between the groups don't matter in most apps.",
+            "You lost the password. Yahoo shows it once. If you didn't copy it, generate a new one; it doesn't hurt the old ones."
+          ]
+        },
+        {
+          "heading": "Is an app password safe?",
+          "paras": [
+            "An app password lets one app read and change your calendar without knowing your real password. If you stop using the app, delete its app password in Account Security and that app loses access straight away. Your normal password and the rest of your account are not affected."
+          ]
+        },
+        {
+          "heading": "Using it with YCal",
+          "paras": [
+            "YCal asks for your email address and an app password when you sign in. If it can tell you typed a normal password, it says so and shows these steps in the app before trying Yahoo."
+          ],
+          "cta": true
+        }
+      ]
+    },
+    {
+      "slug": "yahoo-calendar-widget",
+      "title": "How to put your Yahoo calendar on your Android home screen",
+      "metaTitle": "Yahoo calendar widget for the Android home screen — YCal",
+      "description": "There's no official home screen widget for a Yahoo calendar on Android. Two ways to get your agenda and next event on the home screen.",
+      "summary": "Two ways to see today's events without opening an app.",
+      "intro": [
+        "There is no official home screen widget that shows a Yahoo calendar on Android. You can still get your events on the home screen in two ways."
+      ],
+      "sections": [
+        {
+          "heading": "Way 1: Sync to the phone's calendar, then use any calendar widget",
+          "paras": [
+            "If you use a CalDAV sync app (option 2 in [our Android guide](/guides/yahoo-calendar-on-android)), your Yahoo events are stored in Android's calendar. Any widget that reads the phone's calendar, including Google Calendar's and Samsung Calendar's own widgets, will then show them.",
+            "The Google Calendar link method doesn't work as well here: the events are read-only and can arrive hours late."
+          ]
+        },
+        {
+          "heading": "Way 2: Use YCal's widgets",
+          "paras": [
+            "YCal has two home screen widgets on Android: YCal Agenda shows your upcoming events, and YCal Next Event shows the next thing on your calendar at a glance. Both work with every YCal plan."
+          ],
+          "steps": [
+            "Install YCal, sign in with your Yahoo email and an [app password](/guides/yahoo-app-password), and choose a plan.",
+            "Touch and hold an empty part of your home screen and tap Widgets.",
+            "Find YCal, then drag YCal Agenda or YCal Next Event onto the home screen. You can resize both."
+          ],
+          "cta": true
+        },
+        {
+          "heading": "If the widget stops updating",
+          "bullets": [
+            "Open the app once: widgets refresh after a sync.",
+            "Some phones, Samsung in particular, pause apps in the background to save battery. Set the app's battery use to Unrestricted (Settings → Apps → the app → Battery).",
+            "YCal widgets are Android only. On iPhone, YCal doesn't have widgets yet."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "yahoo-calendar-reminders-not-working",
+      "title": "Yahoo calendar reminders not showing on your phone? How to fix it",
+      "metaTitle": "Yahoo calendar reminders not working on your phone: fixes for Android and iPhone — YCal",
+      "description": "Missing reminders for Yahoo calendar events on Android or iPhone? Check the settings that block calendar notifications, and how to get reliable phone alerts.",
+      "summary": "The phone settings that silently block alerts, for Android and iPhone.",
+      "intro": [
+        "Reminders for a Yahoo calendar can go missing for reasons that have nothing to do with Yahoo: the phone blocks the notification, the app is asleep, or the event never reached the phone. Work through these in order."
+      ],
+      "sections": [
+        {
+          "heading": "1. Check that the event is on your phone",
+          "paras": [
+            "A reminder can only fire for an event your phone knows about. Open your calendar app and look for the event. If it's missing, the problem is syncing, not reminders: see [our Android guide](/guides/yahoo-calendar-on-android) or the [iPhone guide](/guides/yahoo-calendar-on-iphone)."
+          ]
+        },
+        {
+          "heading": "2. Android: settings that block alerts",
+          "bullets": [
+            "Notifications: Settings → Apps → your calendar app → Notifications must be on.",
+            "Alarms & reminders (Android 12 and later): Settings → Apps → your calendar app → Alarms & reminders should be allowed, or alerts can arrive late.",
+            "Battery: set the app's battery use to Unrestricted. On Samsung phones also check that it isn't in Sleeping apps or Deep sleeping apps.",
+            "Do Not Disturb or a Mode/Routine may be silencing it. Check which apps are allowed through.",
+            "Cleaner or battery-saver apps can mute calendar notifications. Remove the calendar app from their lists."
+          ]
+        },
+        {
+          "heading": "3. iPhone: settings that block alerts",
+          "bullets": [
+            "Notifications: Settings → Notifications → Calendar (or your calendar app) must allow notifications.",
+            "Default alerts: in Settings → Apps → Calendar → Default Alert Times, new events get an alert only if one is set there or on the event itself.",
+            "Focus modes can hold back calendar alerts. Check Settings → Focus.",
+            "If the Yahoo account on the iPhone stopped syncing, remove it in Calendar Accounts and add it again."
+          ]
+        },
+        {
+          "heading": "4. Reminders set on the Yahoo website",
+          "paras": [
+            "A reminder you add to an event on the Yahoo website is not guaranteed to become a phone notification. Depending on the app, it may arrive as an email instead or not at all. If you need phone alerts, set them in the app on your phone."
+          ]
+        },
+        {
+          "heading": "Reminders that are made for this: YCal",
+          "paras": [
+            "YCal was built because its maker kept missing meetings in a Yahoo calendar. It schedules reminders on the phone itself for every event it syncs: you choose how many minutes before timed events, and a time of day for all-day events. On Android it checks your Yahoo calendar in the background as often as every 15 minutes, and it shows a tip if the phone's battery saver is stopping background sync."
+          ],
+          "cta": true
+        }
+      ]
+    },
+    {
+      "slug": "yahoo-calendar-on-iphone",
+      "title": "Yahoo calendar not syncing with your iPhone? What to check",
+      "metaTitle": "Yahoo calendar not syncing on iPhone: how to fix it — YCal",
+      "description": "Mail works but the Yahoo calendar won't sync on iPhone? Step-by-step checks: calendars switch, default calendar, fetch settings, removing and re-adding the account.",
+      "summary": "Mail works but the calendar doesn't? Step-by-step checks.",
+      "intro": [
+        "The iPhone can show a Yahoo calendar in Apple's Calendar app, free, through Settings. When it stops syncing, Yahoo Mail often still works, which makes it confusing. These checks fix most cases."
+      ],
+      "sections": [
+        {
+          "heading": "1. Make sure the account syncs calendars",
+          "steps": [
+            "Open Settings → Apps → Calendar → Calendar Accounts (on older iOS: Settings → Calendar → Accounts).",
+            "Tap your Yahoo account and check that Calendars is switched on.",
+            "In the Calendar app, tap Calendars at the bottom and make sure your Yahoo calendars are ticked."
+          ]
+        },
+        {
+          "heading": "2. Check how often the iPhone fetches",
+          "paras": [
+            "In Calendar Accounts, open Fetch New Data. If the Yahoo account is set to Manual, new events only arrive when you open the app. Choose Fetch with a time, such as every 15 minutes."
+          ]
+        },
+        {
+          "heading": "3. New events going to the wrong calendar",
+          "paras": [
+            "If events you create on the iPhone never appear in Yahoo, check Settings → Apps → Calendar → Default Calendar. If it's an iCloud calendar, new events are saved there, not in Yahoo. Pick a Yahoo calendar."
+          ]
+        },
+        {
+          "heading": "4. Remove the account and add it again",
+          "paras": [
+            "If the account shows a password error or nothing changes, remove the Yahoo account in Calendar Accounts, restart the iPhone and add it again with Add Account → Yahoo. Users in Apple's community also report that changing the Yahoo password and then re-entering it fixed stuck syncing."
+          ]
+        },
+        {
+          "heading": "Want a calendar app made for your Yahoo account?",
+          "paras": [
+            "If the built-in sync works for you, you don't need anything else. YCal is for people who want a separate calendar app for their Yahoo account on iPhone: agenda, week and month views, reminders you set in minutes before each event, and more than one account in one calendar. It signs in with an [app password](/guides/yahoo-app-password). iOS decides when apps can sync in the background, so YCal also syncs when you open it after a while away, and you can pull down to refresh at any time."
+          ],
+          "cta": true
+        }
+      ]
+    }
+  ]
+}
