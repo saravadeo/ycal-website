@@ -4,7 +4,7 @@ export function Privacy() {
   return (
     <article className="legal-page">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: November 10, 2026</p>
+      <p className="updated">Last updated: December 12, 2026</p>
 
       <p>
         This policy describes how YCal handles your information. The YCal mobile application (the
@@ -91,11 +91,31 @@ export function Privacy() {
         email address or calendar data, and are deleted automatically after 12 months.
       </p>
 
+      <h2>App usage analytics (Google Analytics for Firebase)</h2>
+      <p>
+        To learn which features people use and where they get stuck, the App uses Google Analytics for
+        Firebase, a service provided by Google. It records app interactions such as which screens are
+        opened, which features are used (for example creating, editing, or deleting an event, switching
+        the calendar view, changing a setting, or opening the Premium screen), and when something fails
+        (as a general error type, such as &quot;network&quot;). Each record carries only small facts
+        about the action: an option name, on or off, or a count range. Google adds a random app-instance
+        identifier it generates, the app version, the device model, operating system, language, and an
+        approximate country derived from your connection.
+      </p>
+      <p>
+        Analytics never receives your event titles, notes, locations, attendees, calendar names, search
+        text, anything you type, your email address, or your app password, and it is not linked to your
+        calendar account. Advertising identifiers and advertising features are turned off. Google
+        processes this data under its own terms and privacy policy (
+        <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>); it is kept for
+        up to 14 months. To stop it, uninstall the App.
+      </p>
+
       <h2>No tracking or advertising</h2>
       <p>
-        YCal shows no ads, contains no advertising or analytics SDKs, does not use advertising
-        identifiers, and does not track you across other companies&apos; apps or websites. We do not sell
-        or share your personal information.
+        YCal shows no ads, contains no advertising SDKs, does not use advertising identifiers, and does
+        not track you across other companies&apos; apps or websites. The usage analytics described above
+        are used only to improve YCal. We do not sell or share your personal information.
       </p>
 
       <h2>App permissions</h2>
