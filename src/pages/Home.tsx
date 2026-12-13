@@ -15,7 +15,7 @@ const PLAN_ROWS: { feature: string; yearly: string | boolean; monthly: string | 
   { feature: 'Multiple accounts', yearly: true, monthly: true, lifetime: true },
   { feature: '.ics import & export', yearly: true, monthly: true, lifetime: true },
   { feature: 'Accent colors', yearly: true, monthly: true, lifetime: true },
-  { feature: 'No ads or trackers', yearly: true, monthly: true, lifetime: true },
+  { feature: 'No ads or ad tracking', yearly: true, monthly: true, lifetime: true },
 ]
 
 
@@ -174,7 +174,7 @@ export function Home() {
             {TRIAL_LABEL ? <li>{TRIAL_LABEL}</li> : null}
             <li>Or pay once</li>
             <li>No ads</li>
-            <li>No trackers</li>
+            <li>No ad tracking</li>
             <li>Data stays on your phone</li>
           </ul>
         </div>
@@ -197,7 +197,7 @@ export function Home() {
               <h3 className="home-card-title">Private, no ads</h3>
             </div>
             <p>
-              No ads and no trackers. Your events and app password stay on your phone — YCal syncs
+              No ads and no ad tracking. Your events and app password stay on your phone — YCal syncs
               straight with your calendar provider, never through our servers.
             </p>
           </article>

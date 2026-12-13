@@ -71,7 +71,7 @@
       "title": "How to create an app password for your Yahoo calendar",
       "metaTitle": "Yahoo app password for calendar apps: how to create one (and fix sign-in) — YCal",
       "description": "Calendar apps can't sign in to a Yahoo account with your normal password. How to create a Yahoo app password, and the mistakes that make sign-in fail.",
-      "summary": "Step by step, plus the four mistakes that make sign-in fail.",
+      "summary": "Step by step, plus the five mistakes that make sign-in fail.",
       "intro": [
         "Calendar apps that connect to a Yahoo calendar (YCal, DAVx⁵, Thunderbird and others) can't use your normal Yahoo password. Yahoo rejects it. They need an app password: a separate password that only works for apps and that you can revoke at any time.",
         "It takes about a minute. [Yahoo's help page](https://help.yahoo.com/kb/SLN15241.html) has the official steps."
@@ -80,9 +80,9 @@
         {
           "heading": "Steps",
           "steps": [
-            "Sign in to your Yahoo account in a browser and open Account Security.",
-            "Choose Generate app password (it may say Generate and manage app passwords).",
-            "Type a name you'll recognise, such as the name of the app, and choose Generate.",
+            "Open Account Security in a browser where you are already signed in to Yahoo, such as the one you use for Yahoo Mail. A private (Incognito) window won't work.",
+            "Under External connections, choose Create app password.",
+            "Type a name you'll recognise, such as the name of the app, and choose Generate password.",
             "Copy the password. It is 16 letters, often shown in four groups of four.",
             "In the calendar app, enter your full Yahoo email address and paste the app password."
           ]
@@ -90,6 +90,7 @@
         {
           "heading": "Why sign-in still fails",
           "bullets": [
+            "You don't see Create app password. Yahoo doesn't offer app passwords on every account, and only in a browser that has been signed in to Yahoo for several days. Try the browser where you already read Yahoo Mail, or wait a few days and look again.",
             "You typed your normal Yahoo password. This is by far the most common mistake. An app password is always 16 letters, with no numbers or symbols.",
             "The email address isn't complete. Use the whole address, including @yahoo.com (or your country's Yahoo domain).",
             "A letter was mistyped. Copy and paste the password instead of retyping it. Spaces between the groups don't matter in most apps.",
@@ -105,7 +106,7 @@
         {
           "heading": "Using it with YCal",
           "paras": [
-            "YCal asks for your email address and an app password when you sign in. If it can tell you typed a normal password, it says so and shows these steps in the app before trying Yahoo."
+            "YCal asks for your email address and an app password when you sign in. If it can tell you typed a normal password, it says so and shows these steps in the app before trying Yahoo. You can also send the steps to your computer and do them there, and if Yahoo doesn't show Create app password yet, YCal can remind you in three days."
           ],
           "cta": true
         }
